@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* لون التطبيق (الأزرار/الشارات/التوهجات) — تتحكم به ThemeContext ديناميكيًا */
+  --accent-400: #34d399;
+  --accent-500: #10b981;
+  --accent-600: #059669;
+  --accent-700: #047857;
+  --accent-glow: 16, 185, 129;
+  /* ألوان الكرات والنقاط المتحركة في الخلفية */
+  --orb-1: #10b981;
+  --orb-2: #6366f1;
+  --orb-3: #14b8a6;
+}
+
+@layer base {
+  * {
+    @apply transition-colors duration-200 ease-in-out;
+  }
+
+  body {
+    @apply bg-surface-950 text-slate-100 min-h-screen font-sans antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-900 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full hover:bg-slate-600;
+  }
+}
+
+@layer components {
+  /* خلفية Mesh Gradient المتحركة - كرات ضوئية خافتة خلف كل صفحة */
+  .mesh-bg {
+    @apply fixed inset-0 -z-10 overflow-hidden bg-surface-950;
+  }
+
+  .mesh-orb {
+    @apply absolute rounded-full blur-3xl opacity-30;
+  }
+
+  /* نقطة صغيرة ملونة تطفو للأعلى باستمرار عبر الخلفية */
+  .floating-dot {
+    @apply absolute bottom-[-20px] rounded-full pointer-events-none blur-[0.5px];
+    animation-name: floatUp;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  /* بطاقات زجاجية داكنة (Glassmorphism) */
+  .glass-card {
+    @apply bg-slate-900/70 backdrop-blur-xl
+           border border-slate-800
+           rounded-2xl
+           shadow-glass
+           transition-all duration-300;
+  }
+  .glass-card:hover {
+    border-color: rgba(var(--accent-glow), 0.3);
+    box-shadow: 0 0 20px -2px rgba(var(--accent-glow), 0.55), 0 0 4px 0 rgba(var(--accent-glow), 0.4);
+  }
+
+  .glass-card-strong {
+    @apply bg-slate-900/80 backdrop-blur-xl
+           border border-slate-700/80
+           rounded-2xl
+           shadow-glass-lg;
+  }
+
+  .glass-panel {
+    @apply bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-2xl;
+  }
+
+  /* أزرار */
+  .btn-primary {
+    @apply text-white font-semibold
+           px-6 py-3 rounded-xl
+           shadow-soft-lg
+           active:scale-95
+           transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none;
+    background: linear-gradient(to right, var(--accent-500), var(--accent-700));
+  }
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 0 20px -2px rgba(var(--accent-glow), 0.55), 0 0 4px 0 rgba(var(--accent-glow), 0.4);
+  }
+
+  .btn-secondary {
+    @apply bg-slate-800/80 backdrop-blur-md
+           border border-slate-700
+           text-slate-200 font-medium
+           px-6 py-3 rounded-xl
+           shadow-soft
+           hover:bg-slate-800
+           active:scale-95
+           transition-all duration-200;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(var(--accent-glow), 0.4);
+  }
+
+  .btn-danger {
+    @apply bg-gradient-to-r from-rose-600 to-red-700
+           text-white font-semibold
+           px-6 py-3 rounded-xl
+           shadow-soft-lg
+           hover:shadow-glow-red
+           active:scale-95
+           transition-all duration-200;
+  }
+
+  /* شارات الحالة العامة (تذاكر) */
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-xs font-bold
+           backdrop-blur-md border;
+  }
+
+  .status-in-progress {
+    @apply bg-indigo-500/15 text-indigo-300 border-indigo-500/40;
+  }
+
+  .status-completed {
+    background: rgba(var(--accent-glow), 0.15);
+    color: var(--accent-400);
+    border-color: rgba(var(--accent-glow), 0.4);
+  }
+
+  .status-pending {
+    @apply bg-amber-500/15 text-amber-300 border-amber-500/40;
+  }
+
+  .status-assigned {
+    @apply bg-sky-500/15 text-sky-300 border-sky-500/40;
+  }
+
+  .status-scheduled {
+    @apply bg-purple-500/15 text-purple-300 border-purple-500/40;
+  }
+
+  .status-blocked {
+    @apply bg-rose-500/15 text-rose-300 border-rose-500/40;
+  }
+
+  .status-cancelled {
+    @apply bg-slate-500/15 text-slate-300 border-slate-500/40;
+  }
+
+  /* حقول الإدخال */
+  .input-field {
+    @apply w-full px-4 py-3
+           bg-slate-900/70 backdrop-blur-sm
+           border border-slate-700
+           text-slate-100
+           rounded-xl
+           focus:outline-none
+           placeholder-slate-500
+           transition-all duration-200;
+  }
+  .input-field:focus {
+    border-color: var(--accent-500);
+    box-shadow: 0 0 0 2px rgba(var(--accent-glow), 0.6);
+  }
+
+  /* ===== مؤشرات الطاقة الضوئية - تباين عالٍ يفي بمعيار AAA ===== */
+  /* خلفيات داكنة صلبة + نص أبيض ساطع + توهج نيون مطابق للون الحالة */
+  .power-excellent {
+    @apply bg-emerald-950 text-white border-2 border-emerald-400
+           px-4 py-2.5 rounded-xl shadow-glow-emerald
+           ring-1 ring-emerald-400/50;
+  }
+
+  .power-warning {
+    @apply bg-amber-950 text-white border-2 border-amber-400
+           px-4 py-2.5 rounded-xl shadow-glow-amber
+           ring-1 ring-amber-400/50;
+  }
+
+  .power-critical {
+    @apply bg-red-950 text-white border-2 border-red-400
+           px-4 py-2.5 rounded-xl shadow-glow-red
+           ring-1 ring-red-400/50;
+  }
+
+  /* نسخة "شارة" مدمجة لنفس المؤشرات (تُستخدم داخل القوائم والبطاقات) */
+  .power-badge-excellent {
+    @apply inline-flex items-center gap-1.5 bg-emerald-950 text-white
+           border border-emerald-400/80 px-2.5 py-1 rounded-lg text-xs font-extrabold
+           shadow-glow-emerald;
+  }
+
+  .power-badge-warning {
+    @apply inline-flex items-center gap-1.5 bg-amber-950 text-white
+           border border-amber-400/80 px-2.5 py-1 rounded-lg text-xs font-extrabold
+           shadow-glow-amber;
+  }
+
+  .power-badge-critical {
+    @apply inline-flex items-center gap-1.5 bg-red-950 text-white
+           border border-red-400/80 px-2.5 py-1 rounded-lg text-xs font-extrabold
+           shadow-glow-red;
+  }
+}
+
+@layer utilities {
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .tap-effect {
+    @apply active:scale-95 transition-transform duration-100;
+  }
+
+  .header-gradient {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f172a 130%);
+  }
+
+  .shadow-glow-accent {
+    box-shadow: 0 0 20px -2px rgba(var(--accent-glow), 0.55), 0 0 4px 0 rgba(var(--accent-glow), 0.4);
+  }
+
+  .text-gradient-emerald {
+    background: linear-gradient(90deg, var(--accent-400), #6ee7b7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(var(--dot-drift, 40px));
+    opacity: 0;
+  }
+}
